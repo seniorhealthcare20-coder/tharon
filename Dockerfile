@@ -86,6 +86,8 @@ COPY building-move-dates.py /app/building-move-dates.py
 RUN python3 /app/building-move-dates.py && npm test
 COPY marketer-movements.py /app/marketer-movements.py
 RUN python3 /app/marketer-movements.py && npm test
+COPY lead-date-sort.py /app/lead-date-sort.py
+RUN python3 /app/lead-date-sort.py && npm test
 ENV NODE_ENV=production TZ=America/Los_Angeles TRANSCRIBE_LOCAL=true WHISPER_MODEL_DIR=/opt/whisper/tiny.en HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 EXPOSE 3000
 USER node
