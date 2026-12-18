@@ -88,6 +88,10 @@ COPY marketer-movements.py /app/marketer-movements.py
 RUN python3 /app/marketer-movements.py && npm test
 COPY lead-date-sort.py /app/lead-date-sort.py
 RUN python3 /app/lead-date-sort.py && npm test
+# Remember Steven's explicitly authorized device until sign-out or revocation.
+COPY remember-owner-device.py /app/remember-owner-device.py
+COPY owner-device-regression.mjs /app/owner-device-regression.mjs
+RUN python3 /app/remember-owner-device.py && node --test owner-device-regression.mjs && npm test
 ENV NODE_ENV=production TZ=America/Los_Angeles TRANSCRIBE_LOCAL=true WHISPER_MODEL_DIR=/opt/whisper/tiny.en HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 EXPOSE 3000
 USER node
